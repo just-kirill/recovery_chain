@@ -1,4 +1,4 @@
-# Recovery Chaining
+# RecoveryChaining
 
 RecoveryChaining is a method that allows a robot to recover from a failure by reusing its nominal controllers and a small set of action primitives. A learned recovery policy chooses which actions to take before the robot continues the task.
 
