@@ -1,0 +1,7 @@
+# Cereal-box task, retaining Robosuite's original cereal target compartment.
+defaults:
+  - pick_place
+  - _self_
+
+env_name: PickPlaceCereal
+initial_pose: side  # upright restores Robosuite's original initialization

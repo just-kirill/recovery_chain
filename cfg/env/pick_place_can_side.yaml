@@ -1,0 +1,5 @@
+defaults:
+  - pick_place_can
+  - _self_
+
+initial_pose: side

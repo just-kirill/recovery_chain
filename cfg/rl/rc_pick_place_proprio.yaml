@@ -1,0 +1,19 @@
+# RecoveryChaining ablation: robot proprioception only for actor and critic.
+# Select with rl=rc_pick_place_proprio; rl=rc_pick_place keeps the baseline.
+defaults:
+  - rc_pick_place
+  - _self_
+
+# 32 values: joint sin/cos and velocities, end-effector position/quaternion,
+# and gripper positions/velocities. No object pose or relative object pose.
+obs_keys: ['robot0_proprio-state']
+privileged_obs_keys: ['robot0_proprio-state']
+
+# Keep the inherited alternative critic configuration consistent, although
+# this experiment uses ordinary PPO, with use_nominal_precond=False.
+PPOTermQ:
+  critic:
+    obs_keys: ['robot0_proprio-state']
+
+# Object observations remain available inside the environment for the existing
+# nominal controllers. ImprovedGymWrapper filters them out before PPO sees them.

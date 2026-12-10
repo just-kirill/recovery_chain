@@ -1,0 +1,6 @@
+# Original bread task with the same side initialization as cereal.
+defaults:
+  - pick_place
+  - _self_
+
+initial_pose: side

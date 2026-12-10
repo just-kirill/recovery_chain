@@ -1,0 +1,19 @@
+# Experiment outputs and local checks
+/outputs/
+/validation/
+/wandb/
+/videos/
+*.log
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# macOS
+.DS_Store

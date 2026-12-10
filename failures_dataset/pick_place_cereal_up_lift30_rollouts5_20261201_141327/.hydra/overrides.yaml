@@ -1,0 +1,15 @@
+- env=pick_place_cereal
+- env.initial_pose=upright
+- rl=rc_pick_place
+- rl.cereal_grasp.lift_height=0.30
+- failures.learn=True
+- failures.nfails=5
+- failures.max_evals=5
+- recoveries.learn=False
+- clusters.learn=True
+- device=cpu
+- num_cpus=1
+- render=False
+- seed=37
+- pick_place_data_dir=data/pick_place_cereal_up_lift30_rollouts5_20261201_141327
+- tag=collect_cereal_up_lift30_rollouts5

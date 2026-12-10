@@ -1,0 +1,8 @@
+# Same robot, scene, physics, and observations; can goes to the nearest bin.
+defaults:
+  - pick_place
+  - _self_
+
+env_name: PickPlaceCan
+target_bin_id: 0 # nearest compartment; 3 restores the original can destination
+initial_pose: upright # side lays the can on its cylindrical side

@@ -1,0 +1,5 @@
+defaults:
+  - pick_place
+  - _self_
+
+initial_pose: upright

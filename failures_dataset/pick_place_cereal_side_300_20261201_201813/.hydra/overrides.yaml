@@ -1,0 +1,16 @@
+- env=pick_place_cereal
+- env.initial_pose=side
+- rl=rc_pick_place
+- rl.cereal_grasp.lift_height=0.30
+- failures.learn=True
+- failures.nfails=300
+- failures.max_evals=5000
+- recoveries.learn=False
+- clusters.learn=True
+- clusters.test_fraction=0.3
+- device=cpu
+- num_cpus=1
+- render=False
+- seed=38
+- pick_place_data_dir=data/pick_place_cereal_side_300_20261201_201813
+- tag=collect_cereal_side_300_lift30

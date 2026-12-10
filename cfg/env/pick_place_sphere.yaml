@@ -1,0 +1,8 @@
+defaults:
+  - pick_place
+  - _self_
+
+env_name: PickPlaceSphere
+radius: 0.025 # meters; 5 cm diameter
+target_bin_id: 0 # nearest compartment
+spawn_margin: 0.05 # meters; 0.01 allows harder starts near the walls

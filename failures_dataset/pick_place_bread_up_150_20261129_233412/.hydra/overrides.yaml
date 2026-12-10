@@ -1,0 +1,13 @@
+- env=pick_place
+- failures.learn=True
+- failures.nfails=150
+- failures.max_evals=5000
+- recoveries.learn=False
+- clusters.learn=True
+- clusters.test_fraction=0.3
+- device=cpu
+- num_cpus=1
+- render=False
+- seed=37
+- pick_place_data_dir=data/pick_place_bread_up_150_20261129_233412
+- tag=collect_bread_up_150

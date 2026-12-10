@@ -1,0 +1,3 @@
+defaults:
+  - pick_place_can
+  - _self_

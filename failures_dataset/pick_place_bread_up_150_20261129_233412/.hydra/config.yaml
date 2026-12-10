@@ -1,0 +1,343 @@
+env:
+  env_name: PickPlaceBread
+  robots: Panda
+  has_renderer: false
+  has_offscreen_renderer: false
+  use_camera_obs: false
+  use_object_obs: true
+  camera_names: frontview
+  camera_heights: 1024
+  camera_widths: 1024
+  camera_depths: false
+  ignore_done: true
+  reward_shaping: false
+  control_freq: 20
+  horizon: 200
+rl:
+  algorithm: PPO
+  use_discrete_actions: true
+  use_nom_actions: all
+  use_skill_actions: []
+  use_recovery_actions: false
+  use_offline_init: true
+  use_nominal_reward_model: false
+  use_nominal_precond: false
+  evaluate: true
+  norm_reward: false
+  subtask_reset: true
+  horizon_unit: controller_steps
+  hl_horizon: 10
+  ll_horizon: 100
+  include_horizon: false
+  include_object_id: false
+  object_id_objects:
+  - Bread
+  - Cereal
+  - Can
+  - Sphere
+  cereal_grasp:
+    pregrasp_height: 0.14
+    grasp_height: 0.055
+    lift_height: 0.2
+    align_yaw: true
+    position_tolerance: 0.01
+    approach_steps: 40
+    pickup_steps: 40
+  mprims:
+    enable_short_mprims: false
+    steps_per_action: 10
+    enable_rot_actions: true
+    enable_grip_actions: false
+    default_gripper_action: 0
+    resolution:
+      trans: 0.02
+      rot: 1.57
+    resolution_short:
+      trans: 0.01
+      rot: 0.2615
+  reward:
+    distance:
+      enabled: false
+    action:
+      enabled: false
+      coeff: -0.005
+    eef_force:
+      enabled: false
+      coeff: -1.0e-05
+      thresh: 30
+      hard_thresh: 100
+    contact:
+      enabled: false
+      coeff: -1
+      target_geoms:
+      - shelf_wall2
+      slip_thresh: 0.09
+    potential:
+      enabled: false
+      coeff: 0.1
+    fail_reward: 0
+    relax_target_pos: true
+    clutter_rot_max: null
+  obs_keys:
+  - object-state
+  - robot0_proprio-state
+  privileged_obs_keys:
+  - object-state
+  - robot0_proprio-state
+  PPOTermQ:
+    params:
+      n_steps: 250
+      batch_size: 125
+      ent_coef: 0.0
+      learning_rate: 0.0003
+      n_epochs: 10
+      clip_range: 0.2
+    actor_freeze_steps: 0
+    update_critic: true
+    critic:
+      algo: q_eval
+      monte_carlo: false
+      lr: 0.0003
+      replay_buffer_size: 50000
+      batch_size: 256
+      init: true
+      init_n_steps: -1
+      n_steps: -1
+      n_steps_per_epoch: -1
+      n_critics: 5
+      start_buffer_size: -1
+      target_update_interval: 500
+      gamma: 0.99
+      cql_alpha: 0.5
+      n_nominal_rollouts: 10
+      nominal_rollout_ratio: 1
+      critic_update_freq: 1
+      clip_critic: false
+      critic_clip_range:
+      - -1.5
+      - 1.5
+      reset_nominal_buffer_online: true
+      drop_last_obs: true
+      ignore_intra_option_states: false
+      privileged_critic: false
+      n_cpus_rollout: -1
+      obs_keys:
+      - object-state
+      - robot0_proprio-state
+    policy:
+      net_arch:
+        pi:
+        - 256
+        - 256
+        vf:
+        - 256
+        - 256
+  PPO:
+    params:
+      n_steps: 120
+      batch_size: 60
+      ent_coef: 0.0
+      learning_rate: 0.0003
+    policy:
+      net_arch:
+        pi:
+        - 256
+        - 256
+        vf:
+        - 256
+        - 256
+  eval:
+    n_eval_episodes: 20
+    eval_freq: 600
+    min_train_timesteps: 1200
+  learn:
+    n_total_steps: 500000
+ctrl:
+  type: OSC_POSE
+  input_max: 1
+  input_min: -1
+  output_max:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.5
+  - 0.5
+  - 0.5
+  output_min:
+  - -0.05
+  - -0.05
+  - -0.05
+  - -0.5
+  - -0.5
+  - -0.5
+  kp: 150
+  damping_ratio: 1
+  impedance_mode: fixed
+  kp_limits:
+  - 0
+  - 1000
+  damping_ratio_limits:
+  - 0
+  - 10
+  position_limits: null
+  orientation_limits: null
+  uncouple_pos_ori: false
+  control_delta: false
+  interpolation: null
+  control_ori: true
+output_dir: ./outputs
+seed: 37
+tag: collect_bread_up_150
+group: debug
+comment: null
+nevals: 100
+render: false
+visualization:
+  viewer: opencv
+  speed: 1.0
+  start_paused: false
+use_ray: false
+use_wandb: false
+num_cpus: 1
+num_gpus: 0
+device: cpu
+shelf_data_dir: ../../data/shelf/31-Jan
+pick_place_data_dir: data/pick_place_bread_up_150_20261129_233412
+multi_object:
+  data_dirs: []
+  sampling: balanced_objects
+pick_place_bc_data_dir: /home/svats2/research/belief_srs/data/pick_place/19-Apr
+pick_data_dir: /home/svats2/research/belief_srs/data/pick/10-Apr
+shelf_clutter_data_dir: /home/svats2/research/belief_srs/data/shelf_clutter/15-Apr
+door_data_dir: /home/svats2/research/belief_srs/data/door/28-Feb
+data_dir: ''
+failures:
+  learn: true
+  nfails: 150
+  max_evals: 5000
+  fail_filename: failures.pkl
+  demo_filename: demos.pkl
+  viz: false
+  record: false
+  record_nominal_traj: false
+  render: false
+  debug: false
+clusters:
+  learn: true
+  filename: fail_clusters.pkl
+  test_fraction: 0.3
+  viz: false
+  nclusters: 1
+  cluster_by: None
+recoveries:
+  learn: false
+  warmstart: false
+  filename: recoveries.pkl
+  viz: false
+  render: false
+  goal: task_goal
+  clusters:
+  - - 1
+bc:
+  learn: false
+  iterations: 1
+evaluate:
+  method: recovery
+  start_states_path: null
+  evaluate_recovery: false
+  evaluate_policy: false
+  evaluate_chain: false
+  robust_evaluate: false
+  n_robust_evaluations: 10
+  record_video: false
+  viz_preconds: false
+  algo: rc
+  env_name: pick_place
+  path_to_policy: null
+  path_to_vnorm: null
+value_fn:
+  learn: false
+  allow_legacy_checkpoint: false
+  q_value: true
+  ignore_intra_option_states: false
+  model_filename: ${data_dir}/value_fn.pt
+  scaler_filename: ${data_dir}/value_fn_scaler.pkl
+  monte_carlo: true
+  td_steps: 1
+  num_epochs: 500
+  lr: 0.0003
+  batch_size: 64
+  discount: 1.0
+  obs_keys:
+  - object-state
+  - robot0_proprio-state
+  pick_place_obs_keys:
+  - object-state
+  - robot0_proprio-state
+  shelf_obs_keys:
+  - robot0_eef_rpy
+  - robot0_gripper_pos
+  - robot_grasping_box
+  - robot_touching_box
+  - collision
+  - obj_contacts
+  - box_rpy
+  - box_dims
+  - shelf_dims
+  - robot0_eef_to_box
+  - robot0_eef_to_shelf
+  - robot0_eef_pos
+  - box_pos
+  - shelf_pos
+  cluttered_shelf_obs_keys:
+  - robot0_eef_rpy
+  - robot0_gripper_pos
+  - robot_grasping_box
+  - robot_touching_box
+  - collision
+  - obj_contacts
+  - box_rpy
+  - box_dims
+  - shelf_dims
+  - robot0_eef_to_box
+  - robot0_eef_to_shelf
+  - robot0_eef_pos
+  - box_pos
+  - shelf_pos
+  - clutter0_pos
+  - clutter0_rpy
+  - clutter1_pos
+  - clutter1_rpy
+q_value:
+  learn: false
+  algo: double_dqn
+  ignore_intra_option_states: false
+  cql_alpha: 1.0
+  cql_n_critics: 2
+  cql_bound_q_point_wise: false
+  cql_hidden_units:
+  - 256
+  - 256
+  dqn_n_critics: 5
+  fqe: false
+  privileged_critic: false
+  model_filename: null
+  model_run_path: iam-lab
+  algo_n_steps: 50000
+  algo_n_steps_per_epoch: 5000
+  n_steps: 500000
+  n_steps_per_epoch: 10000
+  target_update_interval: 2000
+  lr: 0.0003
+  batch_size: 32
+  gamma: 0.99
+  drop_last_obs: true
+  obs_keys:
+  - object-state
+  - robot0_proprio-state
+cascaded:
+  learn: false
+  n_cascades: 2
+  precond_thresh: 0.8
+  warmstart_fails: false
+  unsolved_fails_filename: unsolved_fails.pkl
