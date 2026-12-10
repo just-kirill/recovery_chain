@@ -59,12 +59,12 @@ python scripts/learn_recoveries.py \
 Each run gets its own directory under `outputs/<date>/`. Collection also creates `fail_clusters.pkl` with a training and held-out split.
 
 The available object configurations:
-`env=pick_place_bread_up`
-`env=pick_place_bread_side`
-`env=pick_place_can_up`
-`env=pick_place_can_side`
-`env=pick_place_cereal`
-`env=pick_place_sphere`
+`env=pick_place_bread_up`, 
+`env=pick_place_bread_side`, 
+`env=pick_place_can_up`, 
+`env=pick_place_can_side`, 
+`env=pick_place_cereal`, 
+`env=pick_place_sphere`. 
 Cereal starts on its side by default. Add `env.initial_pose=upright` to collect upright cereal.
 
 ## Train a recovery policy
