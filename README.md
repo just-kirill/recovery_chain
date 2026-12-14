@@ -2,6 +2,8 @@
 
 RecoveryChaining is a method that allows a robot to recover from a failure by reusing its nominal controllers and a small set of action primitives. A learned recovery policy chooses which actions to take before the robot continues the task.
 
+![Recovery across four objects](assets/recovery-generalization.gif)
+
 This repository presents my project exploring and extending the original method. I trained and evaluated recovery policies across different objects and initial poses, and investigated how policy observations and retries after detected failures affect recovery. The code supports running these pick-and-place experiments on macOS.
 
 - [Original paper](https://arxiv.org/abs/2410.13979)
