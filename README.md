@@ -8,7 +8,7 @@ This repository presents my project exploring and extending the original method.
 
 - [Original paper](https://arxiv.org/abs/2410.13979)
 - [Original code](https://github.com/shivamvats/recovery-chaining)
-- Project page: coming soon
+- [Project page](https://just-kirill.github.io/projects/recoverychaining/)
 
 ## Setup
 
